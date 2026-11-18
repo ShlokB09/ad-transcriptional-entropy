@@ -37,7 +37,7 @@ Data: SEA-AD single-nucleus RNA-seq, middle temporal gyrus (MTG), 84 donors, one
 | What | Location |
 |---|---|
 | Notebook | `alzheimers_entropy_starter.ipynb`; last seen in `C:\Users\shloc\Downloads\Gene Entropy\`. The owner moves it, so search by name. |
-| Notebook generator | `C:\Users\shloc\Downloads\Gene Entropy\scripts\build_notebook.py` (in the git repo). Edit this, then rebuild; do not hand-edit the `.ipynb`. Until 2026-11-17 it lived in `sea_ad_work\scripts\`; that older copy is no longer updated. |
+| Notebook generator | `C:\Users\shloc\Downloads\Gene Entropy\scripts\build_notebook.py` (in the git repo). Edit this, then rebuild; do not hand-edit the `.ipynb`. This is the only copy that is edited and run. Until 2026-11-17 it lived in `sea_ad_work\scripts\`; that copy (identical at the move) was renamed `build_notebook_OLD_do_not_edit.py` and is not used. The data and venv stay in `sea_ad_work`. |
 | Git repo | `C:\Users\shloc\Downloads\Gene Entropy\` is a git repo (created 2026-11-17), meant to be published to GitHub as a private repo via GitHub Desktop (Publish repository, "Keep this code private"). It holds the notebook, `scripts\` and `results\`. Data, the venv, `scratchpad\` and `results\Iypnb-1.ipynb` are excluded by `.gitignore`. git is not on PATH; GitHub Desktop's copy is at `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe`. |
 | Data (about 22 GB) | `C:\Users\shloc\Downloads\sea_ad_work\data\` (8 MTG files plus `sea_ad_Sst_DLPFC.h5ad`) |
 | Python environment | `C:\Users\shloc\Downloads\sea_ad_work\venv\` (Python 3.12, scanpy 1.12, anndata 0.13, statsmodels 0.15) |
