@@ -1,0 +1,14 @@
+test,estimate,units,n,p,p_BH
+Sst: gene relative CPS slope vs log10 gene length (genes as units),0.06346097426337574,Spearman rho,9681,4.116364596955868e-10,2.675636988021314e-09
+Sst: gene absolute CPS slope vs log10 gene length (genes as units),-0.07383764672261207,Spearman rho,9681,3.4891481651347925e-13,4.53589261467523e-12
+Sst: long-gene read share vs CPS,2.3254377689422823,% of reads per CPS,82,0.02188782331977558,0.025867427559734778
+"Sst: entropy vs CPS, + long-gene read share",-0.050853012925892394,bits per CPS,82,0.021167880928456857,0.025867427559734778
+"Sst: entropy vs CPS, exact age instead of age groups",-0.11509569727306507,bits per CPS,82,0.0009404882983078217,0.00305658696950042
+"Sst: entropy vs CPS, + exact PMI (hours)",-0.11238351397622867,bits per CPS,82,0.0017676119552335274,0.0035371916760360816
+"Sst: entropy vs CPS, + RIN",-0.10446573053897878,bits per CPS,82,0.0032184269691589097,0.005229943824883228
+"Sst: entropy vs CPS, + brain pH",-0.10947739437597881,bits per CPS,82,0.0019046416717117362,0.0035371916760360816
+"Sst: entropy vs CPS, all together (exact age)",-0.0414285800913366,bits per CPS,82,0.06711124018344859,0.07270384353206931
+Sst: entropy within gene-length quartile Q1_shortest (depth 450) vs CPS,-0.03159995146958658,bits per CPS,82,0.7532323136719103,0.7532323136719103
+Sst: entropy within gene-length quartile Q2 (depth 450) vs CPS,-0.01685815087712896,bits per CPS,81,0.015063485614807375,0.02175836811027732
+Sst: entropy within gene-length quartile Q3 (depth 450) vs CPS,-0.028661633539209308,bits per CPS,82,0.0016921042033523183,0.0035371916760360816
+Sst: entropy within gene-length quartile Q4_longest (depth 450) vs CPS,-0.07473138598693865,bits per CPS,82,0.0007979353531505334,0.00305658696950042

@@ -1,0 +1,15 @@
+,H21.33.001,median of other donors,lowest other donor,highest other donor,rank among 84 donors (1 = lowest)
+"cells in file (all assays, all supertypes)",851.0,391.0,79.0,1077.0,76
+% of those cells that are NOT 10x 3' v3,16.8,0.0,0.0,91.04,65
+cells after assay + supertype filters,671.0,349.0,18.0,1024.0,74
+mean UMIs per cell (before depth filter),6738.04,5857.82,3357.9,10834.44,54
+mean genes detected per cell (original depth),2469.07,2672.38,1957.0,3570.27,27
+% of cells at depth >= 2000,97.62,92.71,77.78,100.0,76
+cells used for entropy,655.0,325.0,16.0,914.0,75
+mean genes detected at depth 2000,1164.32,1359.18,1195.06,1412.23,1
+mean entropy (bits),9.17,10.04,9.59,10.15,1
+% of used cells that are Micro-PVM_2,32.21,62.15,12.5,87.07,13
+% of used cells that are Micro-PVM_2_1-SEAAD,0.0,0.0,0.0,12.57,1
+% of used cells that are Micro-PVM_2_3-SEAAD,27.63,19.6,4.23,87.5,59
+% of used cells that are Micro-PVM_3-SEAAD,12.98,12.32,0.0,65.31,44
+% of used cells that are Micro-PVM_4-SEAAD,27.18,0.22,0.0,15.34,84

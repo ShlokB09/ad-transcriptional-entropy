@@ -1,0 +1,9 @@
+cell_type,cells_in_file,after_reference_removed,after_assay_filter,after_supertype_filter,cells_at_target_depth,fraction_kept_at_depth,median_umis_before_depth_filter,donors_with_cells,donors_kept,depth_vs_entropy_rho_before,depth_vs_entropy_rho_after
+Microglia,40000,38905,34794,32438,30144,0.929,5358.0,84,83,0.861,-0.089
+Astrocyte,70009,67419,59657,59657,59657,1.0,9683.0,84,83,0.713,-0.336
+Oligodendrocyte,111194,105681,93856,93856,93855,1.0,6063.5,84,83,0.811,-0.156
+OPC,32493,30438,27121,27121,27119,1.0,10370.0,84,83,0.722,-0.326
+Sst,58265,45872,40311,40311,40310,1.0,11102.0,84,82,0.837,-0.152
+Pvalb,90804,79976,71051,71051,71050,1.0,19103.0,84,82,0.761,-0.128
+Vip,104514,95267,85581,85581,85574,1.0,13926.0,84,83,0.807,-0.041
+L2/3 IT,330085,301373,260481,260481,260481,1.0,27674.0,84,84,0.622,-0.226
