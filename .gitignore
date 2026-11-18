@@ -1,13 +1,30 @@
-# Local working files, environments and data (not part of the repo)
-scratchpad/
-*.code-workspace
+# ---- Data ----
 *.h5ad
 *.h5ad.part
 *.gtf.gz
 *.xlsx
+
+# ---- Python environments and caches ----
+venv/
+.venv/
+env/
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
 
-# Not part of the pipeline (kept locally at the owner's request)
-results/Iypnb-1.ipynb
+# ---- Scratch and run folders ----
+scratchpad/
+run/
+runs/
+test_results/
+nbrun/
+
+# ---- ROSMAP (any file or folder with rosmap in its name, any capitalization) ----
+*[Rr][Oo][Ss][Mm][Aa][Pp]*
+
+# ---- Local editor and system files ----
+*.code-workspace
 desktop.ini
+
+# ---- Not part of the pipeline (kept locally at the owner's request) ----
+results/Iypnb-1.ipynb
