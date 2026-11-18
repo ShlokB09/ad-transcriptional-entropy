@@ -16,6 +16,7 @@ Data: SEA-AD single-nucleus RNA-seq, middle temporal gyrus (MTG), 84 donors, one
 - The donor is the unit of analysis, never the cell.
 - Remove the young "reference" donors (5 donors; `Neurotypical reference == True` / `ADNC == Reference`).
 - Ask the owner before changing the method. Explain fixes in plain language (the owner is learning scanpy).
+- ROSMAP data stays out of the repo. All ROSMAP data, and every output computed from it (donor tables, executed notebooks, figures with donor-level points), must live in `C:\Users\shloc\Downloads\rosmap_controlled`, outside the Gene Entropy folder. Only aggregate results (coefficients, p-values, summary tables with no donor IDs) may be copied into the repo. Note: `.gitignore` excludes any file whose name contains "rosmap" (any capitalization), so an aggregate file copied into the repo either needs a name without "rosmap" or an explicit exception line in `.gitignore` (e.g. `!results/replication_rosmap_summary.csv`).
 
 ## Decisions the owner has made
 
