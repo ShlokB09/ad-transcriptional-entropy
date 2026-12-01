@@ -14,7 +14,7 @@ The analysis uses SEA-AD single-nucleus RNA-seq from the middle temporal gyrus: 
   - About half the effect follows a shift of reads towards long genes, which can be a technical feature of single-nucleus data.
   - Entropy still falls among genes of similar length.
 
-Full results, decisions and open questions: [`results/HANDOFF.md`](results/HANDOFF.md).
+Full results, decisions and open questions: [`results/Notes.md`](results/Notes.md).
 
 ## Method in brief
 
@@ -32,7 +32,7 @@ Full results, decisions and open questions: [`results/HANDOFF.md`](results/HANDO
 | `scripts/build_notebook.py` | Builds the notebook. Make changes here, then rebuild. |
 | `scripts/compare_results.py` | Checks that a rerun reproduces an earlier results folder. |
 | `scripts/dump_outputs.py` | Prints the text output and saves the figures from an executed notebook. |
-| `results/` | Result tables, figures, the executed notebook (`alzheimers_entropy_executed.ipynb`) and `HANDOFF.md`. |
+| `results/` | Result tables, figures, the executed notebook (`alzheimers_entropy_executed.ipynb`) and `Notes.md` (full research notes). |
 
 The data (about 22 GB) is not in the repo. The notebook downloads it.
 
@@ -52,7 +52,7 @@ $env:SEA_AD_RESULTS_DIR = "<results folder>"
 jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output full_executed.ipynb run/full.ipynb
 ```
 
-A full local run takes about 13 minutes once the data is downloaded. `results/HANDOFF.md` has the exact commands used so far.
+A full local run takes about 13 minutes once the data is downloaded. [`results/Notes.md`](results/Notes.md) has more detail on reproducing the results.
 
 ## Data and citation
 
@@ -60,4 +60,6 @@ Data: Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD), via CZ CELLxGENE Di
 
 Gabitto, Travaglini et al., "Integrated multimodal cell atlas of Alzheimer's disease", *Nature Neuroscience* 2024. Please also follow the Allen Institute's citation policy for SEA-AD.
 
-The SEA-AD data and the results derived from it are subject to the Allen Institute's terms of use. No license has been chosen for the code yet.
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The SEA-AD data, and the results derived from it, remain subject to the Allen Institute's terms of use.
