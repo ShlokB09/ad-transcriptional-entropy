@@ -1,6 +1,6 @@
-# SEA-AD transcriptional entropy project: handoff
+# SEA-AD transcriptional entropy: research notes
 
-Written 2026-11-17. This file is enough to continue the project without the original chat.
+Last updated 2026-11-17. The full record of analysis rules, decisions, results and open questions. For an overview and how to run the code, see the [README](../README.md).
 
 ## Research question
 
@@ -8,17 +8,16 @@ As Alzheimer's disease progresses, which brain cell types lose their transcripti
 
 Data: SEA-AD single-nucleus RNA-seq, middle temporal gyrus (MTG), 84 donors, one `.h5ad` per cell type on CELLxGENE (collection `1ca90a2d-2943-483d-b678-b809bf464c30`).
 
-## Rules the analysis must follow (set by the project owner)
+## Analysis rules
 
 - Raw integer counts only (they are in `raw/X` in these files; `X` is normalized).
 - Drop cells below the target depth, then downsample every remaining cell to exactly that depth before computing entropy.
 - One fixed target depth for every cell type: `TARGET_DEPTH = 2000`.
 - The donor is the unit of analysis, never the cell.
 - Remove the young "reference" donors (5 donors; `Neurotypical reference == True` / `ADNC == Reference`).
-- Ask the owner before changing the method. Explain fixes in plain language (the owner is learning scanpy).
-- ROSMAP data stays out of the repo. All ROSMAP data, and every output computed from it (donor tables, executed notebooks, figures with donor-level points), must live in `C:\Users\shloc\Downloads\rosmap_controlled`, outside the Gene Entropy folder. Only aggregate results (coefficients, p-values, summary tables with no donor IDs) may be copied into the repo. Note: `.gitignore` excludes any file whose name contains "rosmap" (any capitalization), so an aggregate file copied into the repo either needs a name without "rosmap" or an explicit exception line in `.gitignore` (e.g. `!results/replication_rosmap_summary.csv`).
+- ROSMAP data (a planned independent replication, under controlled access) is never committed to this repo. Only aggregate results (coefficients, p-values, summary tables with no donor IDs) may be added. `.gitignore` excludes any file whose name contains "rosmap" (any capitalization), so an aggregate file needs an explicit exception line (e.g. `!results/replication_rosmap_summary.csv`).
 
-## Decisions the owner has made
+## Analysis decisions
 
 - Keep only cells with assay `10x 3' v3` (multiome cells dropped).
 - Microglia file: keep supertypes `Micro-PVM_2`, `Micro-PVM_2_1-SEAAD`, `Micro-PVM_2_3-SEAAD`, `Micro-PVM_3-SEAAD`, `Micro-PVM_4-SEAAD`. Dropped: `Micro-PVM_1` (PVM), `Micro-PVM_1_1-SEAAD` (monocyte-like), `Micro-PVM_2_2-SEAAD` (T-cell-like).
@@ -28,49 +27,39 @@ Data: SEA-AD single-nucleus RNA-seq, middle temporal gyrus (MTG), 84 donors, one
 - Gene-length / donor-quality phase (2026-11-17):
   - Gene length = genomic span from GENCODE v48 (the annotation of the CELLxGENE schema 7.1 files), not the files' `feature_length` (summed exon length).
   - Long genes = the longest 10% of all genes in the count matrix (3,549 genes, at least 140 kb). Long-gene read share is measured only for Sst, Pvalb, L2/3 IT and Oligodendrocyte (`LONG_GENE_TYPES`), from each cell's original reads.
-  - Entropy within gene-length quartiles: each quartile's reads are downsampled to their own fixed depth (genes outside the quartile removed first, then the usual drop-and-downsample). One depth for all four quartiles, the deepest multiple of 50 that keeps at least 85% of Sst cells in every quartile. The owner's reasoning: computing entropy on a quartile's genes inside the depth-2000 downsample would bring back the depth confound, so this follows the depth rule rather than changing it.
+  - Entropy within gene-length quartiles: each quartile's reads are downsampled to their own fixed depth (genes outside the quartile removed first, then the usual drop-and-downsample). One depth for all four quartiles, the deepest multiple of 50 that keeps at least 85% of Sst cells in every quartile. Reason: computing entropy on a quartile's genes inside the depth-2000 downsample would bring back the depth confound, so this follows the depth rule rather than changing it.
   - Exact age and exact PMI from the SEA-AD donor table replace the binned versions. Age is not capped in the table (max 102), so the planned "90+ coded as 90, plus an old-age-bins sensitivity model" was not needed.
   - BH: all new Sst tests in the phase are one family; the comparison cell types are corrected separately.
 
-## Where everything is
+## Reproducibility
 
-| What | Location |
-|---|---|
-| Notebook | `alzheimers_entropy_starter.ipynb`; last seen in `C:\Users\shloc\Downloads\Gene Entropy\`. The owner moves it, so search by name. |
-| Notebook generator | `C:\Users\shloc\Downloads\Gene Entropy\scripts\build_notebook.py` (in the git repo). Edit this, then rebuild; do not hand-edit the `.ipynb`. This is the only copy that is edited and run. Until 2026-11-17 it lived in `sea_ad_work\scripts\`; that copy (identical at the move) was renamed `build_notebook_OLD_do_not_edit.py` and is not used. The data and venv stay in `sea_ad_work`. |
-| Git repo | `C:\Users\shloc\Downloads\Gene Entropy\` is a git repo (created 2026-11-17), meant to be published to GitHub as a private repo via GitHub Desktop (Publish repository, "Keep this code private"). It holds the notebook, `scripts\` and `results\`. Data, the venv, `scratchpad\` and `results\Iypnb-1.ipynb` are excluded by `.gitignore`. git is not on PATH; GitHub Desktop's copy is at `%LOCALAPPDATA%\GitHubDesktop\app-<version>\resources\app\git\cmd\git.exe`. |
-| Data (about 22 GB) | `C:\Users\shloc\Downloads\sea_ad_work\data\` (8 MTG files plus `sea_ad_Sst_DLPFC.h5ad`) |
-| Python environment | `C:\Users\shloc\Downloads\sea_ad_work\venv\` (Python 3.12, scanpy 1.12, anndata 0.13, statsmodels 0.15) |
-| Reference files | In the data folder: `gencode.v48.primary_assembly.annotation.gtf.gz` and `sea-ad_cohort_donor_metadata.xlsx` (SEA-AD donor table, file dated 072524, from the Allen Institute SEA-AD download page). The notebook downloads both if they are missing (URLs in the settings cell). Original downloads are in `C:\Users\shloc\Downloads\sea_ad_work\external\`. |
-| Earlier notebook versions | `C:\Users\shloc\Downloads\sea_ad_work\backup\` (includes `build_notebook_before_length_quality_phase.py` and `alzheimers_entropy_starter_phase4_quality.ipynb`) |
-| Results comparison script | `scripts\compare_results.py <old_dir> <new_dir>` (in the repo): checks that a rerun reproduces every CSV |
-| Results | this folder (`C:\Users\shloc\Downloads\Gene Entropy\results\`), including `alzheimers_entropy_executed.ipynb` with all outputs. Moved here 2026-11-17 from `C:\Users\shloc\Downloads\Drug\dgi-app\results\`; the old copy was renamed `results_OLD` there and the owner will delete it. |
+- The notebook `alzheimers_entropy_starter.ipynb` is generated by `scripts/build_notebook.py`. Edit the script and rebuild; do not hand-edit the notebook.
+- `scripts/compare_results.py <old_dir> <new_dir>` checks that a rerun reproduces every CSV. The 2026-11-17 rerun reproduced every earlier CSV exactly.
+- Environment: Python 3.12, scanpy 1.12, anndata 0.13, statsmodels 0.15.
+- Reference files: the GENCODE v48 primary assembly annotation and the SEA-AD donor metadata table (file dated 072524, from the Allen Institute SEA-AD download page). The notebook downloads both if they are missing (URLs in the settings cell).
+- The data (about 22 GB) is not in the repo; the notebook downloads it from CELLxGENE.
 
 ## How to rerun
 
-The notebook is written for a Colab kernel, but so far every run has been local, because the assistant had no tool to drive Colab. Local run (PowerShell, about 13 minutes):
+A local run takes about 13 minutes once the data is downloaded. PowerShell example; replace the two folders with your own paths:
 
 ```powershell
-$w = "C:\Users\shloc\Downloads\sea_ad_work"
-$repo = "C:\Users\shloc\Downloads\Gene Entropy"
-& "$w\venv\Scripts\python.exe" -I "$repo\scripts\build_notebook.py" "$w\run\full.ipynb"
-$env:PATH = "$w\venv\Scripts;" + $env:PATH
-$env:SEA_AD_DATA_DIR = "$w\data"
-$env:SEA_AD_RESULTS_DIR = "C:\Users\shloc\Downloads\Gene Entropy\results"
-Set-Location "$w\run"
-& "$w\venv\Scripts\python.exe" -m jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=-1 --output full_executed.ipynb full.ipynb
+python scripts/build_notebook.py run/full.ipynb
+$env:SEA_AD_DATA_DIR = "<data folder>"
+$env:SEA_AD_RESULTS_DIR = "<results folder>"
+jupyter nbconvert --to notebook --execute --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=-1 --output full_executed.ipynb run/full.ipynb
 ```
 
 A test build limited to some cell types: add a third argument, for example `"['Sst', 'Oligodendrocyte']"`, to the `build_notebook.py` call.
 
-On Colab, Run All works without the environment variables: data goes to `sea_ad_data/` and results to `results/` on the Colab machine (about 22 GB of downloads).
+On Colab, Run All works without the environment variables: data goes to `sea_ad_data/` and results to `results/` (about 22 GB of downloads). So far every run has been local.
 
 ## How the pipeline works
 
 - Files are never loaded whole: metadata is read in full, counts are read 2,000 cells at a time (`CHUNK_SIZE`), and each chunk gets seed `SEED + chunk number`. Results are reproducible for fixed `SEED` and `CHUNK_SIZE`.
 - Per cell: Shannon entropy in bits of the downsampled counts. Per donor: mean over cells; donors with fewer than 20 usable cells of a type are dropped for that type.
 - Metadata columns found in the files: `donor_id`, `Continuous Pseudo-progression Score`, `ADNC`, `Braak stage`, `sex`, `Age at death` (3 bins in the cohort), `development_stage`, `assay`, `Supertype`, `Neurotypical reference`, `PMI` (3 bins), `Fraction mitochrondrial UMIs` (spelled that way). There is no RIN column and no doublet score in the `.h5ad` files. RIN, brain pH, exact PMI (hours) and exact age come from the SEA-AD donor table (all 84 donors have all four).
-- A full local run now takes about 13 minutes (the gene-length phase adds 5 passes over the Sst file). The 2026-11-17 rerun reproduced every earlier CSV exactly (checked with `compare_results.py`).
+- The gene-length phase adds 5 passes over the Sst file.
 
 ## Results so far
 
@@ -198,19 +187,18 @@ Lowest CPS (0.150). Microglia entropy 9.17 against a cohort median of 10.04; als
 - `step4_regression.csv`, `entropy_vs_cps_by_cell_type.png`: main regression and figure.
 - `outlier_donor_check_Microglia.csv`, `donor_profile_H21.33.001.csv`: the outlier donor.
 - `composition_vs_state.csv`, `supertypes_Sst.csv`, `supertypes_Pvalb.csv`, `supertype_entropy_vs_abundance_change.png`.
-- `covariate_check.csv`, `robustness.csv`, `robustness\`.
-- `gene_drivers_Sst.csv`, `quality_gene_groups_Sst.csv`, `entropy_excluding_quality_genes.csv`, `excluding_MALAT1_MT_ribosomal\`.
-- `cell_level_models.csv`, `replication_DLPFC.csv`, `replication_DLPFC\`.
+- `covariate_check.csv`, `robustness.csv`, `robustness/`.
+- `gene_drivers_Sst.csv`, `quality_gene_groups_Sst.csv`, `entropy_excluding_quality_genes.csv`, `excluding_MALAT1_MT_ribosomal/`.
+- `cell_level_models.csv`, `replication_DLPFC.csv`, `replication_DLPFC/`.
 - `quality_checks_all_tests.csv`: every test of the quality phase with BH correction.
 - Gene-length / donor-quality phase:
   - `gene_length_vs_cps_Sst.csv`: the gene screen with gene ID and GENCODE length.
   - `gene_length_deciles_Sst.csv`: the screen summarized by length decile.
   - `long_gene_share_vs_cps.csv`.
   - `donor_quality_and_long_gene_models.csv`: every covariate model for Sst, Pvalb, L2/3 IT and Oligodendrocyte.
-  - `gene_length_quartiles_Sst.csv` and `gene_length_quartiles\`.
+  - `gene_length_quartiles_Sst.csv` and `gene_length_quartiles/`.
   - `length_and_quality_tests_Sst.csv`: the BH family.
   - `length_and_quality_tests_controls.csv`.
   - `gene_length_and_donor_quality_Sst.png`.
   - The `entropy_by_donor_*.csv` files for those four cell types gain a `mean_share_long_genes` column.
 - `alzheimers_entropy_executed.ipynb`: the notebook with all outputs (rerun 2026-11-17).
-- `Iypnb-1.ipynb`: not part of the pipeline. It is a one-cell copy of the very first single-cell-type starter notebook, pasted as markdown and code into one code cell, which fails on its first line with a SyntaxError (Python 3.13 kernel). The owner asked that it be left in place.
