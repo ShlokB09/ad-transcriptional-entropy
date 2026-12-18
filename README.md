@@ -38,9 +38,9 @@ The data (about 22 GB) is not in the repo. The notebook downloads it.
 
 ## Running it
 
-**Google Colab:** upload `alzheimers_entropy_starter.ipynb` and choose Runtime → Run all. It downloads about 22 GB from CELLxGENE, plus the GENCODE v48 annotation and the SEA-AD donor table.
+**Tested locally.** All results in this repo come from local runs. The notebook is written so it should also run on Google Colab (upload `alzheimers_entropy_starter.ipynb` and choose Runtime → Run all; it downloads about 22 GB from CELLxGENE, plus the GENCODE v48 annotation and the SEA-AD donor table), but Colab has not been tested yet, and the largest cell-type files may exceed free Colab memory.
 
-**Locally:** you need Python 3.12 with scanpy, anndata, statsmodels, h5py, openpyxl and nbconvert. Build the notebook, then execute it with these environment variables set:
+**Locally:** you need Python 3.12 and the packages in `requirements.txt` (`pip install -r requirements.txt`). Build the notebook, then execute it with these environment variables set:
 
 - `SEA_AD_DATA_DIR`: where the data files go;
 - `SEA_AD_RESULTS_DIR`: where results are written.

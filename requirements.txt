@@ -1,0 +1,14 @@
+# Python 3.12. Versions marked == are the ones used for the results in this repo.
+scanpy==1.12.*
+anndata==0.13.*
+statsmodels==0.15.*
+h5py
+openpyxl
+numpy
+pandas
+scipy
+matplotlib
+requests
+nbformat
+nbconvert
+jupyter
